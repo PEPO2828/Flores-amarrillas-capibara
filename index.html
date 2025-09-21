@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feliz primavera – Flores Amarillas</title>
+  <meta name="description" content="Título Feliz primavera, ramo de flores amarillas y capibara bailando (SVG o GIF/Video)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1:#fffdf5; --bg-2:#fff7d1; --text:#1f1f1f;
+      --accent:#FFC107; --accent-2:#FFEB3B; --accent-3:#FFD54F;
+      --green:#4CAF50; --ribbon:#f06292; --shadow: 0 12px 32px rgba(0,0,0,.10);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial;
+      background:
+        radial-gradient(1100px 520px at 80% -20%, var(--bg-2), transparent 60%),
+        radial-gradient(900px 520px at -10% 10%, var(--bg-2), transparent 55%),
+        linear-gradient(180deg, var(--bg-1), #fff);
+      overflow-x:hidden;
+    }
+    header{ padding: clamp(16px, 4vw, 28px) 24px 0; text-align:center; }
+    .title{ font-family:"Great Vibes", cursive; font-size: clamp(52px, 8vw, 110px); line-height:1.05; margin: 6px auto 10px; color:#1f1f1f; text-shadow: 0 2px 0 rgba(0,0,0,.05); }
+    .subtitle{ margin-top:0; opacity:.8; font-weight:600; letter-spacing:.5px; }
+    .container{ max-width: 1100px; margin: 0 auto; padding: 8px 24px 60px; }
+
+    .stage{
+      display:grid; grid-template-columns: 1fr 0.95fr; gap: clamp(16px, 3vw, 32px);
+      align-items:center; background:#fff; border-radius:28px; box-shadow:var(--shadow);
+      padding: clamp(14px, 3vw, 26px);
+    }
+    @media (max-width: 900px){ .stage{ grid-template-columns: 1fr; } }
+
+    .bouquet-wrap{
+      position:relative; width:100%; aspect-ratio: 1.2 / 1; min-height:360px;
+      border-radius:24px; background:linear-gradient(180deg,#fffaf0, #fff);
+      box-shadow: inset 0 -20px 40px rgba(0,0,0,.03);
+    }
+
+    .capy-panel{
+      position:relative; width:100%; background:linear-gradient(180deg,#fffaf0,#fff);
+      border-radius:24px; box-shadow: inset 0 -16px 32px rgba(0,0,0,.03);
+      display:grid; place-items:center; padding:10px; min-height:360px;
+    }
+    .capy-wrap{ position:relative; width:min(92%, 520px); aspect-ratio: 1 / 1; display:grid; place-items:center; }
+
+    .toolbar{ position:absolute; top:10px; right:10px; display:flex; gap:8px; z-index:2 }
+    .btn{ appearance:none; border:0; background:#fff; padding:8px 12px; border-radius:999px; box-shadow:0 6px 16px rgba(0,0,0,.08); font-weight:600; cursor:pointer }
+    .btn:hover{ background:#fffbdf }
+    .upload{ position:relative; overflow:hidden }
+    .upload input{ position:absolute; inset:0; opacity:0; cursor:pointer }
+
+    .capy{ width: 88%; max-width: 520px; transform-origin: 50% 90%; animation: dance 2.8s ease-in-out infinite; }
+    @keyframes dance { 0%,100%{ transform: translateY(0) rotate(0deg);} 25%{ transform: translateY(-6px) rotate(-3deg);} 50%{ transform: translateY(0) rotate(0deg);} 75%{ transform: translateY(-6px) rotate(3deg);} }
+    .paw{ animation: paw 1.4s ease-in-out infinite; transform-origin: 50% 0%; }
+    .paw.r{ animation-delay:.7s }
+    @keyframes paw { 0%,100%{ transform: rotate(0deg) } 50%{ transform: rotate(10deg) } }
+
+    .capy-gif, .capy-video{ width: 90%; height:auto; border-radius:24px; box-shadow:0 6px 16px rgba(0,0,0,.06); display:none }
+
+    .petal{ position:fixed; width:12px; height:18px; background: var(--accent-2); border-radius: 12px 12px 2px 12px; opacity:.85; filter: drop-shadow(0 6px 6px rgba(0,0,0,.08)); animation: fall linear forwards; transform: rotate(15deg); pointer-events:none; }
+    @keyframes fall { 0%{ transform: translateY(-120px) rotate(15deg); opacity:0 } 10%{ opacity:.9 } 100%{ transform: translateY(120vh) rotate(45deg); opacity:0 } }
+
+    /* Crédito fijo */
+    .credit{ position:fixed; right:16px; bottom:14px; padding:8px 12px; border-radius:999px; background:rgba(255,247,209,.95); color:#6e5d00; font-weight:700; letter-spacing:.3px; box-shadow:0 6px 16px rgba(0,0,0,.08); font-size:14px; z-index:10 }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="title">Feliz primavera</h1>
+    <div class="subtitle">¡Que este día sea tan increíble como tú! 💛</div>
+    <div class="subtitle">Con mucho cariño (y un capibara con lentes)</div>
+  </header>
+
+  <main class="container">
+    <section class="stage" aria-label="Ramo y capibara bailando">
+      <div class="bouquet-wrap" id="bouquet" aria-label="Ramo lleno de flores amarillas"></div>
+
+      <div class="capy-panel">
+        <div class="toolbar">
+          <button class="btn" id="toggleModeBtn" title="Cambiar entre SVG y GIF/Video">Usar GIF</button>
+          <label class="btn upload" title="Subir GIF o Video WebM/MP4">Cargar GIF/Video
+            <input type="file" id="gifInput" accept="image/gif,video/webm,video/mp4" />
+          </label>
+        </div>
+        <div class="capy-wrap" aria-label="Capibara bailando">
+          <!-- Modo GIF/Video -->
+          <img id="capyGif" class="capy-gif" alt="Capibara bailando (GIF)" />
+          <video id="capyVideo" class="capy-video" loop muted playsinline></video>
+
+          <!-- Modo SVG (por defecto) -->
+          <svg id="capySVG" class="capy" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Capibara bailando" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="fur" x1="0" x2="1">
+                <stop offset="0%" stop-color="#a86a3f"/><stop offset="100%" stop-color="#8b5734"/>
+              </linearGradient>
+              <linearGradient id="snout" x1="0" x2="1">
+                <stop offset="0%" stop-color="#c7895c"/><stop offset="100%" stop-color="#b57549"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="230" cy="260" rx="70" ry="14" fill="#0002"/>
+            <ellipse cx="235" cy="165" rx="110" ry="82" fill="url(#fur)"/>
+            <ellipse cx="120" cy="145" rx="60" ry="48" fill="url(#fur)"/>
+            <ellipse cx="102" cy="155" rx="32" ry="24" fill="url(#snout)"/>
+            <circle cx="96" cy="152" r="5" fill="#5b3d2b"/>
+            <circle cx="135" cy="132" r="6" fill="#1d1b19"/>
+            <path d="M92 165 q12 9 24 0" stroke="#5b3d2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="136" cy="105" rx="10" ry="13" fill="#7a4d2d"/>
+            <ellipse cx="152" cy="108" rx="9" ry="12" fill="#7a4d2d"/>
+            <g class="paw l" transform="translate(190,170)"><rect x="-8" y="0" width="16" height="46" rx="8" fill="#8f5a36"/><ellipse cx="0" cy="47" rx="12" ry="7" fill="#78482b"/></g>
+            <g class="paw r" transform="translate(245,170)"><rect x="-8" y="0" width="16" height="46" rx="8" fill="#8f5a36"/><ellipse cx="0" cy="47" rx="12" ry="7" fill="#78482b"/></g>
+            <g transform="translate(210,205)"><rect x="-10" y="0" width="20" height="48" rx="10" fill="#7a4d2d"/><ellipse cx="0" cy="48" rx="14" ry="7" fill="#684026"/></g>
+            <g transform="translate(270,208)"><rect x="-10" y="0" width="20" height="48" rx="10" fill="#7a4d2d"/><ellipse cx="0" cy="48" rx="14" ry="7" fill="#684026"/></g>
+            <path d="M330 170 q18 8 0 18" stroke="#6f4427" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="115" cy="154" r="8" fill="#ffb6a0" opacity=".25"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ====== Bouquet ====== */
+    const w = document.getElementById('bouquet');
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 900 750');
+    svg.setAttribute('width','100%'); svg.setAttribute('height','100%');
+
+    const defs = document.createElementNS(svgNS, 'defs');
+    defs.innerHTML = `
+      <radialGradient id="glow" cx="50%" cy="30%" r="60%">
+        <stop offset="0%" stop-color="#fff8c6" stop-opacity=".9"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>`;
+    svg.appendChild(defs);
+
+    const glow = document.createElementNS(svgNS,'rect');
+    glow.setAttribute('width',900); glow.setAttribute('height',750);
+    glow.setAttribute('fill','url(#glow)'); svg.appendChild(glow);
+
+    const cone = document.createElementNS(svgNS,'path');
+    cone.setAttribute('d','M430 710 C460 740 520 740 550 710 L640 330 L340 330 Z');
+    cone.setAttribute('fill','#ffe4ec'); cone.setAttribute('stroke','#f8a1bd');
+    cone.setAttribute('stroke-width','3'); svg.appendChild(cone);
+
+    const ribbon = document.createElementNS(svgNS,'g');
+    ribbon.innerHTML = `
+      <ellipse cx="490" cy="560" rx="70" ry="26" fill="var(--ribbon)" opacity=".95"/>
+      <path d="M420 560 Q 380 590 350 620 Q 420 600 450 580" fill="var(--ribbon)" opacity=".9"/>
+      <path d="M560 560 Q 600 590 630 620 Q 560 600 530 580" fill="var(--ribbon)" opacity=".9"/>
+      <circle cx="490" cy="560" r="10" fill="#e84a7a"/>`;
+    svg.appendChild(ribbon);
+
+    const stems = document.createElementNS(svgNS,'g');
+    for(let i=0;i<28;i++){
+      const x1 = 370 + Math.random()*260;
+      const y1 = 330 - Math.random()*80;
+      const x2 = 490 + (Math.random()-0.5)*40;
+      const y2 = 560 + Math.random()*40;
+      const stem = document.createElementNS(svgNS,'path');
+      stem.setAttribute('d',`M${x1} ${y1} Q ${(x1+x2)/2} ${(y1+y2)/2 - 60} ${x2} ${y2}`);
+      stem.style.stroke = 'var(--green)'; /* FIX: aplicar var() correctamente */
+      stem.setAttribute('stroke-width','3');
+      stem.setAttribute('fill','none');
+      stem.setAttribute('opacity','.9');
+      stems.appendChild(stem);
+    }
+    svg.appendChild(stems);
+
+    const flowers = document.createElementNS(svgNS,'g');
+    function makeFlower(cx, cy, scale){
+      const g = document.createElementNS(svgNS,'g');
+      g.setAttribute('transform',`translate(${cx} ${cy}) scale(${scale})`);
+      const n = 8 + Math.floor(Math.random()*4);
+      for(let i=0;i<n;i++){
+        const e = document.createElementNS(svgNS,'ellipse');
+        const a = i/n * Math.PI*2;
+        const rx = 16 + Math.random()*6, ry = 28 + Math.random()*10;
+        const px = Math.cos(a)*20, py = Math.sin(a)*20;
+        e.setAttribute('cx',px); e.setAttribute('cy',py);
+        e.setAttribute('rx',rx); e.setAttribute('ry',ry);
+        e.setAttribute('fill',['#FFC107','#FFEB3B','#FFD54F'][Math.floor(Math.random()*3)]);
+        e.setAttribute('transform',`rotate(${a*180/Math.PI})`);
+        g.appendChild(e);
+      }
+      const c = document.createElementNS(svgNS,'circle');
+      c.setAttribute('r',14 + Math.random()*3); c.setAttribute('fill','#f4a000');
+      c.setAttribute('stroke','#a86f00'); c.setAttribute('stroke-width','2');
+      g.appendChild(c); return g;
+    }
+    const ovalCX=490, ovalCY=300, ovalRX=230, ovalRY=160;
+    for(let i=0;i<48;i++){
+      const t = Math.random()*2*Math.PI, r = Math.sqrt(Math.random());
+      const x = ovalCX + Math.cos(t)*ovalRX*r;
+      const y = ovalCY + Math.sin(t)*ovalRY*r - 40;
+      const s = 0.7 + Math.random()*0.6;
+      flowers.appendChild(makeFlower(x,y,s));
+    }
+    svg.appendChild(flowers); w.appendChild(svg);
+
+    /* ====== Pétalos: automáticos + burst en click ====== */
+    function makePetal(x, y){
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = (x!=null ? x+'px' : (Math.random()*innerWidth)+'px');
+      p.style.top  = (y!=null ? y+'px' : (-20 - Math.random()*100)+'px');
+      p.style.opacity = 0;
+      p.style.animationDuration = (7 + Math.random()*9)+'s';
+      p.style.animationDelay = (Math.random()*2)+'s';
+      p.style.transform = `rotate(${Math.random()*60-30}deg)`;
+      document.body.appendChild(p);
+      setTimeout(()=> p.remove(), 14000);
+    }
+    for(let i=0;i<18;i++) makePetal();
+    setInterval(()=> makePetal(), 1200);
+    addEventListener('click', (e)=>{
+      for(let i=0;i<30;i++){
+        const dx = (Math.random()-0.5)*160, dy = (Math.random()-0.5)*60;
+        makePetal(e.clientX + dx, e.clientY + dy);
+      }
+    });
+
+    /* ====== Capibara: GIF/Video o SVG ====== */
+    const toggleBtn = document.getElementById('toggleModeBtn');
+    const gifInput  = document.getElementById('gifInput');
+    const img = document.getElementById('capyGif');
+    const vid = document.getElementById('capyVideo');
+    const svgCapy = document.getElementById('capySVG');
+    let mode = 'svg';
+
+    function showSVG(){ svgCapy.style.display='block'; img.style.display='none'; vid.style.display='none'; toggleBtn.textContent='Usar GIF'; mode='svg'; }
+    function showIMG(){ svgCapy.style.display='none'; img.style.display='block'; vid.style.display='none'; toggleBtn.textContent='Usar SVG'; mode='gif'; }
+    function showVID(){ svgCapy.style.display='none'; img.style.display='none'; vid.style.display='block'; toggleBtn.textContent='Usar SVG'; mode='video'; }
+
+    /* Autocargar capy.gif → capy.webm → capy.mp4 si existen */
+    window.addEventListener('DOMContentLoaded', () => {
+      function tryGIF() {
+        const t = new Image();
+        t.onload  = () => { img.src = 'capy.gif'; showIMG(); };
+        t.onerror = tryWEBM; t.src = 'capy.gif';
+      }
+      function tryWEBM() {
+        const v = document.createElement('video');
+        v.onloadedmetadata = () => { vid.src = 'capy.webm'; vid.play().catch(()=>{}); showVID(); };
+        v.onerror = tryMP4; v.src = 'capy.webm'; v.load();
+      }
+      function tryMP4() {
+        const v = document.createElement('video');
+        v.onloadedmetadata = () => { vid.src = 'capy.mp4'; vid.play().catch(()=>{}); showVID(); };
+        v.onerror = () => {}; v.src = 'capy.mp4'; v.load();
+      }
+      tryGIF();
+    });
+
+    toggleBtn.addEventListener('click',()=>{
+      if(mode==='svg'){
+        if(!img.src && !vid.src){ gifInput.click(); return; }
+        if(img.src) showIMG(); else showVID();
+      }else{ showSVG(); }
+    });
+
+    gifInput.addEventListener('change', (e)=>{
+      const file = e.target.files && e.target.files[0]; if(!file) return;
+      const url = URL.createObjectURL(file);
+      if(file.type.startsWith('video/')){ vid.src = url; vid.play().catch(()=>{}); showVID(); }
+      else { img.src = url; showIMG(); }
+    });
+  </script>
+
+  <style media="print">
+    body{ background:#fff }
+    .petal, .toolbar{ display:none !important }
+    .stage{ box-shadow:none }
+    header{ padding-bottom:0 }
+  </style>
+
+  <div class="credit">by pepo</div>
+</body>
+</html>
